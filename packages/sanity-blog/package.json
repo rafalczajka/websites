@@ -17,10 +17,10 @@
   "dependencies": {
     "@sanity/client": "8.17.0",
     "@sanity/image-url": "2.2.0",
-    "groq": "6.24.0"
+    "groq": "6.25.0"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@websites/eslint-config": "workspace:*",
     "@websites/tsconfig": "workspace:*",
     "eslint": "9.39.5",
