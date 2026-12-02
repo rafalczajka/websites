@@ -1,7 +1,7 @@
 import { Layout } from '@/components/layout/layout';
 import type { PostCategory } from '@/domain/posts/models';
 
-import { BackToTopButton, SkipToContentLink } from './controls';
+import { BackToTopButton, SkipToContentLink } from './anchor-links';
 import { SiteHeader, SiteHeaderVisibility } from './site-header';
 
 type SiteShellProps = {
