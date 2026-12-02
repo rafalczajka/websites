@@ -1,4 +1,4 @@
-import { SiteShell } from '@/components/layout/site-shell';
+import { SiteShell } from '@/components/layout';
 import { getCategories } from '@/domain/posts/queries';
 
 export default async function SiteLayout({

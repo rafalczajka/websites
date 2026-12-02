@@ -4,7 +4,7 @@ import { cache } from 'react';
 
 import { createPageMetadata } from '@/app/metadata';
 import type { SlugPageProps } from '@/app/route-types';
-import { PageContent } from '@/components/layout/page-content';
+import { PageContent } from '@/components/layout';
 import { PortableTextRenderer } from '@/domain/content/portable-text';
 import { PostCoverImage, PostHeader, Tags } from '@/domain/posts/components';
 import type { PostDetails } from '@/domain/posts/models';

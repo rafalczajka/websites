@@ -4,8 +4,7 @@ import { cache } from 'react';
 
 import { createPageMetadata } from '@/app/metadata';
 import type { SlugPageProps } from '@/app/route-types';
-import { PageAside } from '@/components/layout/page-aside';
-import { PageContent } from '@/components/layout/page-content';
+import { PageAside, PageContent } from '@/components/layout';
 import { PostCardList, Tags } from '@/domain/posts/components';
 import { getCategoryPageData, getCategorySlugs } from '@/domain/posts/queries';
 

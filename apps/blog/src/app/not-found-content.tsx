@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { PageContent } from '@/components/layout/page-content';
+import { PageContent } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 
 export function NotFoundContent() {
