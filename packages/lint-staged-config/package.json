@@ -1,0 +1,6 @@
+{
+  "name": "@websites/lint-staged-config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": "./index.mjs"
+}

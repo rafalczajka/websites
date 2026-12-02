@@ -14,6 +14,9 @@ importers:
       '@commitlint/config-conventional':
         specifier: 21.3.0
         version: 21.3.0
+      '@websites/lint-staged-config':
+        specifier: workspace:*
+        version: link:packages/lint-staged-config
       lint-staged:
         specifier: 17.6.3
         version: 17.6.3
@@ -236,6 +239,8 @@ importers:
       typescript:
         specifier: 6.0.3
         version: 6.0.3
+
+  packages/lint-staged-config: {}
 
   packages/sanity-blog:
     dependencies:
