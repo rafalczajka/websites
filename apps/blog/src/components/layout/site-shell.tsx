@@ -1,5 +1,5 @@
+import { Layout } from '@/components/layout/layout';
 import type { PostCategory } from '@/domain/posts/models';
-import { Layout } from '@/ui/layout';
 
 import { BackToTopButton, SkipToContentLink } from './controls';
 import { SiteHeader, SiteHeaderVisibility } from './site-header';

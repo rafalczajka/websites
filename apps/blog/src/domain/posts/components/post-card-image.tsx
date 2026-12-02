@@ -1,4 +1,4 @@
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 import type { Post } from '../models';
 import { PostImageFrame } from './post-image-frame';

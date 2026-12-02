@@ -4,10 +4,10 @@ import { cache } from 'react';
 
 import { createPageMetadata } from '@/app/metadata';
 import type { SlugPageProps } from '@/app/route-types';
+import { PageAside } from '@/components/layout/page-aside';
+import { PageContent } from '@/components/layout/page-content';
 import { PostCardList, Tags } from '@/domain/posts/components';
 import { getTagPageData, getTagSlugs } from '@/domain/posts/queries';
-import { PageAside } from '@/layout/page-aside';
-import { PageContent } from '@/layout/page-content';
 
 export const dynamicParams = false;
 

@@ -6,7 +6,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { rootMetadata } from '@/app/metadata';
 import { DEFAULT_THEME } from '@/domain/theme/config';
 import { themeInitScript } from '@/domain/theme/init-script';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

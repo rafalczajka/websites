@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
 
-import { Button } from '@/ui/button';
-import { SheetClose } from '@/ui/sheet';
-import { cn } from '@/utils/cn';
+import { Button } from '@/components/ui/button';
+import { SheetClose } from '@/components/ui/sheet';
+import { cn } from '@/lib/utils';
 
 type MobileNavLinkProps = {
   children: ReactElement;

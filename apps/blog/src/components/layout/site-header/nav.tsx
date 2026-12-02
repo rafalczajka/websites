@@ -1,7 +1,6 @@
 import { ArrowRightIcon } from 'lucide-react';
 import Link from 'next/link';
 
-import type { PostCategory } from '@/domain/posts/models';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -9,8 +8,9 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger
-} from '@/ui/navigation-menu';
-import { cn } from '@/utils/cn';
+} from '@/components/ui/navigation-menu';
+import type { PostCategory } from '@/domain/posts/models';
+import { cn } from '@/lib/utils';
 
 import { HeaderTextButton } from './header-button';
 import { MobileNavLink } from './mobile-nav-link';

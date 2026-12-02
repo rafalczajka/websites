@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { buildSearchIndex, type PostSearchDocument } from '@websites/search-blog';
 
-import { formatDateLong } from '@/utils/dates';
+import { formatDateLong } from '@/lib/dates';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

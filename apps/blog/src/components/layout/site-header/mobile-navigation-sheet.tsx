@@ -2,7 +2,6 @@
 
 import { Menu, X } from 'lucide-react';
 
-import type { PostCategory } from '@/domain/posts/models';
 import {
   Sheet,
   SheetClose,
@@ -11,8 +10,9 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from '@/ui/sheet';
-import { cn } from '@/utils/cn';
+} from '@/components/ui/sheet';
+import type { PostCategory } from '@/domain/posts/models';
+import { cn } from '@/lib/utils';
 
 import { HeaderIconButton } from './header-button';
 import { MobileHomeLink } from './home-link';

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 import { createPageMetadata } from '@/app/metadata';
+import { SiteShell } from '@/components/layout/site-shell';
 import { getCategories } from '@/domain/posts/queries';
-import { SiteShell } from '@/layout/site-shell';
 
 import { NotFoundContent } from './not-found-content';
 

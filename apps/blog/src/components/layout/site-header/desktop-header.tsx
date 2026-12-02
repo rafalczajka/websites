@@ -1,26 +1,30 @@
 import type { PostCategory } from '@/domain/posts/models';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 import { Brand } from './brand';
-import { MobileNavigationSheet } from './mobile-navigation-sheet';
+import { DesktopHomeLink } from './home-link';
+import { DesktopNav } from './nav';
 import { SearchButton } from './search-button';
 import { ThemeToggle } from './theme-toggle';
 
-type MobileHeaderProps = {
+type DesktopHeaderProps = {
   categories: PostCategory[];
   onOpenSearch: () => void;
   className?: string;
 };
 
-export function MobileHeader({ categories, onOpenSearch, className }: MobileHeaderProps) {
+export function DesktopHeader({ categories, onOpenSearch, className }: DesktopHeaderProps) {
   return (
-    <div className={cn('flex items-center justify-between gap-4', className)}>
-      <Brand />
+    <div className={cn('flex w-full items-center justify-between gap-4', className)}>
+      <div className="flex items-center gap-3">
+        <Brand />
+        <DesktopNav categories={categories} />
+      </div>
       <div className={cn('flex items-center gap-3', className)}>
         <SearchButton onClick={onOpenSearch} />
         <ThemeToggle />
         {/* <LanguageButton /> */}
-        <MobileNavigationSheet categories={categories} />
+        <DesktopHomeLink />
       </div>
     </div>
   );

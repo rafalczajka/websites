@@ -1,8 +1,8 @@
 import { CalendarDays, Clock3, History, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 
-import { Badge } from '@/ui/badge';
-import { cn } from '@/utils/cn';
+import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 type CategoryObject = {
   slug?: string | null;

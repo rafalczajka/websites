@@ -2,8 +2,8 @@
 
 import { ArrowUp } from 'lucide-react';
 
-import { Button } from '@/ui/button';
-import { cn } from '@/utils/cn';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 import { useBackToTopVisibility } from './use-back-to-top-visibility';
 

@@ -5,7 +5,7 @@ import {
 } from '@websites/sanity-blog/content';
 import React from 'react';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 type TextProps = {
   children?: React.ReactNode;

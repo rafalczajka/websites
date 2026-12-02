@@ -4,7 +4,6 @@ import type { PostSearchDocument } from '@websites/search-blog';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-import { useSearchResults } from '@/domain/search/hooks';
 import {
   CommandDialog,
   CommandEmpty,
@@ -12,7 +11,8 @@ import {
   CommandInput,
   CommandItem,
   CommandList
-} from '@/ui/command';
+} from '@/components/ui/command';
+import { useSearchResults } from '@/domain/search/hooks';
 
 import { SearchResult } from './search-result';
 

@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 type InlineCodeProps = ComponentPropsWithoutRef<'code'> & {
   size?: 'sm' | 'md';

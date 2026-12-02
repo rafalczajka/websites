@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 function LayoutRoot({ className, ...props }: ComponentPropsWithoutRef<'div'>) {
   return <div className={cn('flex min-h-screen flex-col mx-auto w-full', className)} {...props} />;

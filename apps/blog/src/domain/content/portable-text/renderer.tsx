@@ -9,7 +9,7 @@ import {
   type PortableTextValue
 } from '@websites/sanity-blog/content';
 
-import { InlineCode } from '@/ui/inline-code';
+import { InlineCode } from '@/components/ui/inline-code';
 
 import {
   BulletList,

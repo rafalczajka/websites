@@ -2,7 +2,7 @@
 
 import { Search } from 'lucide-react';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 import { HeaderIconButton } from './header-button';
 

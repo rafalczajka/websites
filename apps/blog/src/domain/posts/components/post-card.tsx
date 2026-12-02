@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 import type { Post } from '../models';
 import { PostCardImage } from './post-card-image';

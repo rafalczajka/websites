@@ -1,5 +1,5 @@
 import { highlightCode } from '@/infra/shiki';
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 import { CopyContentButton } from '../../components';
 

@@ -1,8 +1,8 @@
 'use client';
 
-import { Button } from '@/ui/button';
-import { Separator } from '@/ui/separator';
-import { cn } from '@/utils/cn';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 import { useActiveToc } from '../hooks';
 import type { TocItem } from '../models';

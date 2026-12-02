@@ -1,4 +1,4 @@
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 import { PostCard, type PostCardProps } from './post-card';
 

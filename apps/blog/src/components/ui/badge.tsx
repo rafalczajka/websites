@@ -2,7 +2,7 @@ import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
-import { cn } from '@/utils/cn';
+import { cn } from '@/lib/utils';
 
 export const badgeVariants = cva(
   'inline-flex h-fit items-center rounded-full border border-transparent font-medium leading-none w-fit whitespace-nowrap transition-[color,background-color,box-shadow] overflow-hidden',

@@ -1,5 +1,5 @@
-import { Button, type ButtonProps } from '@/ui/button';
-import { cn } from '@/utils/cn';
+import { Button, type ButtonProps } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 export function HeaderTextButton({ className, ...props }: ButtonProps) {
   return <Button variant="ghost" size="sm" className={cn('h-10', className)} {...props} />;
