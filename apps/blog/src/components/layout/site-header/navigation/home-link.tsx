@@ -1,6 +1,6 @@
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
 
-import { HeaderOutlineButton } from './header-button';
+import { HeaderOutlineButton } from '../header-button';
 import { externalLinks } from './links';
 import { MobileNavLink } from './mobile-nav-link';
 

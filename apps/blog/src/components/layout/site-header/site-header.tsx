@@ -4,8 +4,8 @@ import type { PostCategory } from '@/domain/posts/models';
 import { SearchDialog } from '@/domain/search/components';
 import { useSearchDialog, useSearchIndex } from '@/domain/search/hooks';
 
-import { DesktopHeader } from './desktop-header';
-import { MobileHeader } from './mobile-header';
+import { DesktopHeader } from './variants/desktop-header';
+import { MobileHeader } from './variants/mobile-header';
 
 type SiteHeaderProps = {
   categories: PostCategory[];

@@ -4,7 +4,7 @@ import { Search } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
-import { HeaderIconButton } from './header-button';
+import { HeaderIconButton } from '../header-button';
 
 type SearchButtonProps = {
   className?: string;

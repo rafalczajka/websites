@@ -1,4 +1,4 @@
-import { HeaderIconButton } from './header-button';
+import { HeaderIconButton } from '../header-button';
 
 export function LanguageButton() {
   return (

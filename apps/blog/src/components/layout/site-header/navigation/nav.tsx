@@ -12,7 +12,7 @@ import {
 import type { PostCategory } from '@/domain/posts/models';
 import { cn } from '@/lib/utils';
 
-import { HeaderTextButton } from './header-button';
+import { HeaderTextButton } from '../header-button';
 import { MobileNavLink } from './mobile-nav-link';
 
 type DesktopNavProps = {

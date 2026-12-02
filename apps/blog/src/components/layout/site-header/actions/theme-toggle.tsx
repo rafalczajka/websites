@@ -4,7 +4,7 @@ import { Moon, Sun } from 'lucide-react';
 
 import { useThemeToggle } from '@/domain/theme/hooks';
 
-import { HeaderIconButton } from './header-button';
+import { HeaderIconButton } from '../header-button';
 
 export function ThemeToggle() {
   const toggleTheme = useThemeToggle();

@@ -14,7 +14,7 @@ import {
 import type { PostCategory } from '@/domain/posts/models';
 import { cn } from '@/lib/utils';
 
-import { HeaderIconButton } from './header-button';
+import { HeaderIconButton } from '../header-button';
 import { MobileHomeLink } from './home-link';
 import { MobileNav } from './nav';
 

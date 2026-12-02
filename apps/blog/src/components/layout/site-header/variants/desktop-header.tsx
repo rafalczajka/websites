@@ -1,11 +1,10 @@
 import type { PostCategory } from '@/domain/posts/models';
 import { cn } from '@/lib/utils';
 
-import { Brand } from './brand';
-import { DesktopHomeLink } from './home-link';
-import { DesktopNav } from './nav';
-import { SearchButton } from './search-button';
-import { ThemeToggle } from './theme-toggle';
+import { HeaderActions } from '../actions/header-actions';
+import { Brand } from '../brand';
+import { DesktopHomeLink } from '../navigation/home-link';
+import { DesktopNav } from '../navigation/nav';
 
 type DesktopHeaderProps = {
   categories: PostCategory[];
@@ -20,12 +19,9 @@ export function DesktopHeader({ categories, onOpenSearch, className }: DesktopHe
         <Brand />
         <DesktopNav categories={categories} />
       </div>
-      <div className={cn('flex items-center gap-3', className)}>
-        <SearchButton onClick={onOpenSearch} />
-        <ThemeToggle />
-        {/* <LanguageButton /> */}
+      <HeaderActions onOpenSearch={onOpenSearch} className={className}>
         <DesktopHomeLink />
-      </div>
+      </HeaderActions>
     </div>
   );
 }

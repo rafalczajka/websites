@@ -1,10 +1,9 @@
 import type { PostCategory } from '@/domain/posts/models';
 import { cn } from '@/lib/utils';
 
-import { Brand } from './brand';
-import { MobileNavigationSheet } from './mobile-navigation-sheet';
-import { SearchButton } from './search-button';
-import { ThemeToggle } from './theme-toggle';
+import { HeaderActions } from '../actions/header-actions';
+import { Brand } from '../brand';
+import { MobileNavigationSheet } from '../navigation/mobile-navigation-sheet';
 
 type MobileHeaderProps = {
   categories: PostCategory[];
@@ -16,12 +15,9 @@ export function MobileHeader({ categories, onOpenSearch, className }: MobileHead
   return (
     <div className={cn('flex items-center justify-between gap-4', className)}>
       <Brand />
-      <div className={cn('flex items-center gap-3', className)}>
-        <SearchButton onClick={onOpenSearch} />
-        <ThemeToggle />
-        {/* <LanguageButton /> */}
+      <HeaderActions onOpenSearch={onOpenSearch} className={className}>
         <MobileNavigationSheet categories={categories} />
-      </div>
+      </HeaderActions>
     </div>
   );
 }
