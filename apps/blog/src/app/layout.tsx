@@ -4,6 +4,8 @@ import './globals.css';
 import { Geist, Geist_Mono } from 'next/font/google';
 
 import { rootMetadata } from '@/app/metadata';
+import { SiteShell } from '@/components/layout';
+import { getCategories } from '@/domain/posts/queries';
 import { DEFAULT_THEME } from '@/domain/theme/config';
 import { themeInitScript } from '@/domain/theme/init-script';
 import { cn } from '@/lib/utils';
@@ -25,6 +27,8 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const categories = await getCategories().catch(() => []);
+
   return (
     <html
       lang="en"
@@ -43,7 +47,7 @@ export default async function RootLayout({
           'min-h-screen bg-background font-sans text-foreground antialiased'
         )}
       >
-        {children}
+        <SiteShell categories={categories}>{children}</SiteShell>
       </body>
     </html>
   );
