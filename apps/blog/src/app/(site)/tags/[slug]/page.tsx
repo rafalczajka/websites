@@ -7,7 +7,7 @@ import type { SlugPageProps } from '@/app/route-types';
 import { PageAside, PageContent } from '@/components/layout';
 import { PostCardList, Tags } from '@/domain/posts/components';
 import { getTagPageData, getTagSlugs } from '@/domain/posts/queries';
-import { SearchFilterHint } from '@/domain/search/components';
+// import { SearchFilterHint } from '@/domain/search/components';
 
 export const dynamicParams = false;
 
@@ -46,7 +46,7 @@ export default async function TagPage({ params }: SlugPageProps) {
       aside={
         <PageAside title={title}>
           <Tags tags={otherTags} />
-          <SearchFilterHint kind="tag" slug={slug} />
+          {/* <SearchFilterHint kind="tag" slug={slug} /> */}
         </PageAside>
       }
     >
