@@ -7,6 +7,7 @@ import type { SlugPageProps } from '@/app/route-types';
 import { PageAside, PageContent } from '@/components/layout';
 import { PostCardList, Tags } from '@/domain/posts/components';
 import { getCategoryPageData, getCategorySlugs } from '@/domain/posts/queries';
+import { SearchFilterHint } from '@/domain/search/components';
 
 export const dynamicParams = false;
 
@@ -45,6 +46,7 @@ export default async function CategoryPage({ params }: SlugPageProps) {
       aside={
         <PageAside title={title} description={description}>
           <Tags tags={tags} />
+          <SearchFilterHint kind="category" slug={slug} />
         </PageAside>
       }
     >
