@@ -32,10 +32,12 @@ const isHeadingTag = (style: unknown): style is HeadingTag =>
 
 export function Heading({ value, headingIds, children }: HeadingProps) {
   const H = isHeadingTag(value.style) ? value.style : 'h2';
+  const id = getHeadingId(value, headingIds);
 
   return (
     <H
-      id={getHeadingId(value, headingIds)}
+      id={id}
+      tabIndex={id ? -1 : undefined}
       className={cn('scroll-mt-24 mt-12 first:mt-0', headingSizeMap[H])}
     >
       {children}

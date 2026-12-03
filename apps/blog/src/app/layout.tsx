@@ -4,6 +4,7 @@ import './globals.css';
 import { Geist, Geist_Mono } from 'next/font/google';
 
 import { rootMetadata } from '@/app/metadata';
+import { FloatingActionsProvider } from '@/components/floating-actions';
 import { SiteShell } from '@/components/layout';
 import { getCategories } from '@/domain/posts/queries';
 import { DEFAULT_THEME } from '@/domain/theme/config';
@@ -47,7 +48,9 @@ export default async function RootLayout({
           'min-h-screen bg-background font-sans text-foreground antialiased'
         )}
       >
-        <SiteShell categories={categories}>{children}</SiteShell>
+        <SiteShell categories={categories}>
+          <FloatingActionsProvider>{children}</FloatingActionsProvider>
+        </SiteShell>
       </body>
     </html>
   );

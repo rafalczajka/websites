@@ -11,39 +11,55 @@ export type ContentHeading = {
 
 export type HeadingIdMap = Record<string, string>;
 
-export const getBlockText = (value: PortableTextBlock) =>
-  value.children
-    ?.map((child) => child.text)
-    .join(' ')
-    .trim() ?? '';
+export function getBlockText(value: PortableTextBlock) {
+  return (
+    value.children
+      ?.map(({ text }) => text)
+      .join(' ')
+      .trim() ?? ''
+  );
+}
 
-const slugify = (text: string) =>
-  text
+function slugify(text: string) {
+  return text
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, '')
     .trim()
     .replace(/\s+/g, '-');
+}
 
-export const getHeadingId = (value: PortableTextBlock, headingIds?: HeadingIdMap) => {
+export function getHeadingId(value: PortableTextBlock, headingIds?: HeadingIdMap) {
   if (!value._key) return undefined;
 
   if (headingIds?.[value._key]) return headingIds[value._key];
 
   const text = getBlockText(value);
   return text ? slugify(text) : undefined;
-};
+}
 
-export const buildHeadingIndex = (blocks: PortableTextValue = []) => {
+function isNonEmptyParagraph(block: PortableTextValue[number]) {
+  return (
+    block._type === 'block' &&
+    (block.style ?? 'normal') === 'normal' &&
+    !block.listItem &&
+    getBlockText(block).length > 0
+  );
+}
+
+export function buildHeadingIndex(blocks: PortableTextValue = []) {
   const headings: ContentHeading[] = [];
   const headingIds: HeadingIdMap = {};
   const counts: Record<string, number> = {};
+  let firstHeadingIndex: number | undefined;
 
-  blocks.forEach((block) => {
+  blocks.forEach((block, index) => {
     if (block._type !== 'block' || (block.style !== 'h2' && block.style !== 'h3')) return;
 
     const text = getBlockText(block);
 
     if (!text) return;
+
+    firstHeadingIndex ??= index;
 
     const base = slugify(text);
     counts[base] = (counts[base] ?? 0) + 1;
@@ -53,10 +69,14 @@ export const buildHeadingIndex = (blocks: PortableTextValue = []) => {
     headings.push({ id, label: text, level: block.style === 'h2' ? 2 : 3 });
   });
 
-  return { headings, headingIds };
-};
+  const hasIntroduction = firstHeadingIndex
+    ? blocks.slice(0, firstHeadingIndex).some(isNonEmptyParagraph)
+    : false;
 
-export const estimateReadTime = (blocks: PortableTextValue = []) => {
+  return { headings, headingIds, hasIntroduction };
+}
+
+export function estimateReadTime(blocks: PortableTextValue = []) {
   const wordsPerMinute = 200;
   const imageSeconds = 12;
   const mathSeconds = 20;
@@ -100,4 +120,4 @@ export const estimateReadTime = (blocks: PortableTextValue = []) => {
     mathReadSeconds;
 
   return Math.max(1, Math.ceil(totalSeconds / 60));
-};
+}

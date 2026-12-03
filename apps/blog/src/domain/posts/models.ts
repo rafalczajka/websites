@@ -31,6 +31,7 @@ export type PostDetails = {
   bodyBlocks: PortableTextValue;
   headingIds: HeadingIdMap;
   headings: ContentHeading[];
+  hasIntroduction: boolean;
 };
 
 export type Post = {

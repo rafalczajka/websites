@@ -20,7 +20,7 @@ export async function getPostDetails(slug: string): Promise<PostDetails | null> 
   const { coverImage, body, ...rest } = post;
 
   const bodyBlocks = (body ?? []) as PortableTextValue;
-  const { headings, headingIds } = buildHeadingIndex(bodyBlocks);
+  const { headings, headingIds, hasIntroduction } = buildHeadingIndex(bodyBlocks);
   const readTime = estimateReadTime(bodyBlocks);
 
   const coverUrl = coverImage
@@ -34,6 +34,7 @@ export async function getPostDetails(slug: string): Promise<PostDetails | null> 
     readTime,
     bodyBlocks,
     headingIds,
-    headings
+    headings,
+    hasIntroduction
   };
 }

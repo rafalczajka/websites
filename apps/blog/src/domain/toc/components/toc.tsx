@@ -1,47 +1,63 @@
 'use client';
 
+import { MouseEvent } from 'react';
+
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 
-import { useActiveToc } from '../hooks';
 import type { TocItem } from '../models';
 
 type TocProps = {
   items: readonly TocItem[];
-  activeOffset?: number;
+  onNavigate?: (id: string) => void;
 };
 
-export const Toc = ({ items, activeOffset }: TocProps) => {
-  const { ids, activeId } = useActiveToc(items, { offset: activeOffset });
+type TocItemButtonPros = {
+  id: string;
+  label: string;
+  level: number;
+  onNavigate?: (id: string) => void;
+};
 
-  if (!ids.length) return null;
+function TocItemButton({ id, label, level, onNavigate }: TocItemButtonPros) {
+  const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    const { metaKey, ctrlKey, shiftKey, altKey } = event;
+    if (!onNavigate || metaKey || ctrlKey || shiftKey || altKey) return;
+
+    event.preventDefault();
+    onNavigate(id);
+  };
 
   return (
-    <div className="space-y-3">
-      <h2 className="text-xl">Table of Contents</h2>
-      <Separator className="opacity-60" />
-      <nav aria-label="Table of contents">
-        <ul className="space-y-1">
-          {items.map(({ id, label, level }) => (
-            <li key={id}>
-              <Button
-                asChild
-                variant="ghost"
-                className={cn(
-                  'w-full h-auto justify-start rounded-none border-l-2 border-transparent text-sm text-muted-foreground whitespace-normal',
-                  level === 3 && 'pl-6',
-                  activeId === id && 'border-l-primary text-foreground'
-                )}
-              >
-                <a href={`#${id}`} aria-current={activeId === id ? 'location' : undefined}>
-                  {label}
-                </a>
-              </Button>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
+    <Button
+      variant="ghost"
+      size="sm"
+      asChild
+      className={cn(
+        'h-auto min-h-8 w-full py-1 pl-2 justify-start whitespace-normal',
+        'text-sm text-muted-foreground hover:text-foreground',
+        level === 3 && 'pl-6'
+      )}
+    >
+      <a href={`#${encodeURIComponent(id)}`} onClick={(event) => handleLinkClick(event, id)}>
+        {label}
+      </a>
+    </Button>
   );
-};
+}
+
+export function Toc({ items, onNavigate }: TocProps) {
+  if (!items.length) return null;
+
+  return (
+    <nav aria-label="Table of contents">
+      <ul className="space-y-1">
+        {items.map((item) => (
+          <li key={item.id}>
+            <TocItemButton {...item} onNavigate={onNavigate} />
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
