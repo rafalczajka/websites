@@ -9,7 +9,7 @@ export function Input({ className, type, ...props }: React.ComponentProps<'input
       data-slot="input"
       className={cn(
         'h-9 rounded-md bg-input/50 px-4 py-1',
-        'placeholder:text-muted-foreground border text-base transition-[color,box-shadow] outline-none',
+        'placeholder:text-muted-foreground border-2 text-base transition-[color,box-shadow] outline-none',
         'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}

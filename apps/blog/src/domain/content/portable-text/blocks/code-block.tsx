@@ -29,7 +29,7 @@ export async function CodeBlock({ value }: { value: CodeBlockValue }) {
   const darkThemeHtml = await highlightCode(codeString, 'github-dark', language);
 
   return (
-    <div className="relative group my-6 overflow-hidden border rounded-md">
+    <div className="relative group my-6 overflow-hidden border-2 rounded-md">
       <CopyContentButton className="absolute right-1 top-1" content={codeString} />
       <CodeBlockContent className="theme-light" code={lightThemeHtml} />
       <CodeBlockContent className="theme-dark" code={darkThemeHtml} />
