@@ -9,6 +9,7 @@ import { SiteShell } from '@/components/layout';
 import { getCategories } from '@/domain/posts/queries';
 import { DEFAULT_THEME } from '@/domain/theme/config';
 import { themeInitScript } from '@/domain/theme/init-script';
+import { pageIds } from '@/lib/page-ids';
 import { cn } from '@/lib/utils';
 
 const geistSans = Geist({
@@ -38,10 +39,10 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script id={pageIds.themeInit} dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
-        id="top"
+        id={pageIds.top}
         className={cn(
           geistSans.variable,
           geistMono.variable,

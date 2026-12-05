@@ -14,6 +14,7 @@ import { getPostDetails, getPostSlugs } from '@/domain/posts/queries';
 import { TocSheet } from '@/domain/toc/components';
 import type { TocItem } from '@/domain/toc/models';
 import { formatDateLong } from '@/lib/dates';
+import { pageIds } from '@/lib/page-ids';
 
 export const dynamicParams = false;
 
@@ -94,7 +95,7 @@ export default async function PostPage({ params }: SlugPageProps) {
   } = post;
 
   const { publishedLabel, updatedLabel } = getPostDateLabels(post);
-  const introductionId = hasIntroduction ? 'post_introduction' : undefined;
+  const introductionId = hasIntroduction ? pageIds.postIntroduction : undefined;
 
   const tocItems: readonly TocItem[] = introductionId
     ? [{ id: introductionId, label: 'Introduction', level: 2 }, ...headings]

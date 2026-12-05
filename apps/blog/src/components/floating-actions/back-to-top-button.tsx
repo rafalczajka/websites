@@ -2,6 +2,7 @@
 
 import { ArrowUp } from 'lucide-react';
 
+import { pageIds } from '@/lib/page-ids';
 import { cn } from '@/lib/utils';
 
 import { FloatingActionButton } from './floating-action-button';
@@ -28,7 +29,7 @@ export function BackToTopButton() {
           aria-hidden={!isVisible}
           asChild
         >
-          <a href="#top">
+          <a href={`#${pageIds.top}`}>
             <ArrowUp className="size-5" aria-hidden="true" />
           </a>
         </FloatingActionButton>

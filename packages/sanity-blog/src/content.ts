@@ -31,10 +31,12 @@ function slugify(text: string) {
 export function getHeadingId(value: PortableTextBlock, headingIds?: HeadingIdMap) {
   if (!value._key) return undefined;
 
-  if (headingIds?.[value._key]) return headingIds[value._key];
+  if (headingIds) {
+    return Object.hasOwn(headingIds, value._key) ? headingIds[value._key] : undefined;
+  }
 
   const text = getBlockText(value);
-  return text ? slugify(text) : undefined;
+  return text ? slugify(text) || 'heading' : undefined;
 }
 
 function isNonEmptyParagraph(block: PortableTextValue[number]) {
@@ -46,10 +48,13 @@ function isNonEmptyParagraph(block: PortableTextValue[number]) {
   );
 }
 
-export function buildHeadingIndex(blocks: PortableTextValue = []) {
+export function buildHeadingIndex(
+  blocks: PortableTextValue = [],
+  reservedIds: readonly string[] = []
+) {
   const headings: ContentHeading[] = [];
   const headingIds: HeadingIdMap = {};
-  const counts: Record<string, number> = {};
+  const usedIds = new Set(reservedIds);
   let firstHeadingIndex: number | undefined;
 
   blocks.forEach((block, index) => {
@@ -61,9 +66,14 @@ export function buildHeadingIndex(blocks: PortableTextValue = []) {
 
     firstHeadingIndex ??= index;
 
-    const base = slugify(text);
-    counts[base] = (counts[base] ?? 0) + 1;
-    const id = counts[base] > 1 ? `${base}-${counts[base]}` : base;
+    const base = slugify(text) || 'heading';
+    let id = base;
+
+    for (let suffix = 2; usedIds.has(id); suffix++) {
+      id = `${base}-${suffix}`;
+    }
+
+    usedIds.add(id);
 
     headingIds[block._key] = id;
     headings.push({ id, label: text, level: block.style === 'h2' ? 2 : 3 });
