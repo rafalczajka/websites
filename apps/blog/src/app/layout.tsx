@@ -45,7 +45,7 @@ export default async function RootLayout({
         className={cn(
           geistSans.variable,
           geistMono.variable,
-          'min-h-screen bg-background font-sans text-foreground antialiased'
+          'min-h-dvh bg-background font-sans text-foreground antialiased'
         )}
       >
         <SiteShell categories={categories}>
