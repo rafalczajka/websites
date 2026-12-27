@@ -10,9 +10,9 @@
     "@websites/eslint-config": "workspace:*",
     "autoprefixer": "10.7.1",
     "eslint": "9.39.5",
-    "postcss": "8.5.34",
-    "sass": "1.109.0",
-    "vite": "8.4.2"
+    "postcss": "8.5.35",
+    "sass": "2.1.0",
+    "vite": "8.4.4"
   },
   "browserslist": [
     "defaults"
